@@ -1,0 +1,11 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { sign, verifySignature, maskPhone, validFields, readBody, MAX_BODY } from "./telephony";
+const url = "https://mycompany.com/myapp.php?foo=1&bar=2";
+const fields = new URLSearchParams({CallSid:"CA1234567890ABCDE",Caller:"+14158675310",Digits:"1234",From:"+14158675310",To:"+18005551212"});
+test("HMAC-SHA1 fixed test vector", () => assert.equal(sign(url, fields, "12345"), "GvWf1cFY/Q7PnoempGyD5oXAezc="));
+test("valid signature accepted", () => assert.ok(verifySignature(url, fields, "test", sign(url, fields, "test"))));
+test("invalid signature rejected", () => assert.equal(verifySignature(url, fields, "test", "invalid"), false));
+test("missing fields rejected", () => assert.equal(validFields(new URLSearchParams()), false));
+test("phone masked", () => assert.equal(maskPhone("+15550100000"), "***0000"));
+test("oversized body rejected", async () => { await assert.rejects(readBody(new Request("http://localhost", {method:"POST",body:"a".repeat(MAX_BODY+1)})), RangeError); });
