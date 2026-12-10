@@ -1,3 +1,4 @@
+
 import PropertyCard from "@/components/PropertyCard";
 import SearchFilters from "@/components/SearchFilters";
 import SponsorBanner from "@/components/SponsorBanner";
@@ -39,8 +40,8 @@ type HomeProps = {
 
 const sponsor: Sponsor = {
   id: 1,
-  name: "Neighborhood Home Services",
-  message: "Helping local residents with their home service needs.",
+  name: "Demonstration Sponsor",
+  message: "Sample advertisement for demonstration purposes only.",
   url: "https://example.com",
   imageUrl: "/sponsor-banner.svg",
 };
@@ -88,9 +89,9 @@ async function getProperties(filters: PropertyFilters): Promise<{
           ? { street: item.address }
           : (item.address ?? {});
 
-      const city = [address.city ?? "Los Angeles", address.state ?? "CA"].join(
-        ", ",
-      );
+      const city =
+        [address.city, address.state].filter(Boolean).join(", ") ||
+        "Location unavailable";
 
       return {
         id: item.property_id,
