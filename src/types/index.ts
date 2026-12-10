@@ -9,6 +9,7 @@ export interface Property {
   imageUrl: string;
 }
 
+
 export interface Sponsor {
   id: number;
   name: string;
