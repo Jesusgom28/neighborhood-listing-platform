@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createSupabaseBrowser } from "@/lib/supabaseBrowser";
@@ -13,6 +13,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const ready = useSyncExternalStore(() => () => {}, () => true, () => false);
 
   async function handleLogin(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -65,6 +66,7 @@ export default function LoginPage() {
             id="email"
             type="email"
             autoComplete="email"
+            disabled={!ready || loading}
             required
             value={email}
             onChange={(event) => setEmail(event.target.value)}
@@ -80,6 +82,7 @@ export default function LoginPage() {
             id="password"
             type="password"
             autoComplete="current-password"
+            disabled={!ready || loading}
             required
             value={password}
             onChange={(event) => setPassword(event.target.value)}
@@ -95,7 +98,7 @@ export default function LoginPage() {
 
         <button
           type="submit"
-          disabled={loading}
+          disabled={!ready || loading}
           className="w-full rounded bg-blue-700 p-3 font-semibold text-white disabled:opacity-50"
         >
           {loading ? "Signing in..." : "Sign in"}

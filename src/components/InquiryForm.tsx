@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { createSupabaseBrowser } from "@/lib/supabaseBrowser";
 
@@ -13,6 +13,7 @@ export default function InquiryForm({ propertyId }: InquiryFormProps) {
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
   const [loading, setLoading] = useState(false);
+  const ready = useSyncExternalStore(() => () => {}, () => true, () => false);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -80,6 +81,7 @@ export default function InquiryForm({ propertyId }: InquiryFormProps) {
           </label>
           <textarea
             id="inquiry-message"
+            disabled={!ready || loading}
             required
             maxLength={2000}
             rows={5}
@@ -92,7 +94,7 @@ export default function InquiryForm({ propertyId }: InquiryFormProps) {
 
         <button
           type="submit"
-          disabled={loading}
+          disabled={!ready || loading}
           className="rounded bg-blue-700 px-6 py-3 font-semibold text-white disabled:opacity-50"
         >
           {loading ? "Sending..." : "Send inquiry"}
