@@ -1,5 +1,5 @@
 # Security audit — December 9, 2026
-Scope: local integrated capstone, through commit 1ef80d7.
+Scope: local integrated capstone, through commit 21fef50.
 
 | Check | Evidence/result |
 |---|---|
@@ -14,4 +14,18 @@ Scope: local integrated capstone, through commit 1ef80d7.
 
 Migration 013 removes table and sequence privileges from PUBLIC, anon and authenticated, retaining required service-role access. RLS alone does not protect TRUNCATE.
 
-Pending: comprehensive anon/owner/other/admin role tests, Git history secret scan, dependency advisory review, dashboard refresh after migration 013, production permissions and environment checks. No claim of complete security or penetration testing. Rotate any previously exposed active credential before release.
+## Additional security verification - December 9, 2026
+
+- Thirteen local database role and privilege checks passed.
+- Anonymous users cannot read pending properties.
+- Owners can read and update their own pending properties.
+- Other users cannot read or update those pending properties.
+- Owners cannot update approved properties.
+- Protected approval, ownership and administrator fields cannot be modified by authenticated users.
+- Authenticated users lack property DELETE privileges.
+- Service-role access to pending properties was verified.
+- Root environment filename history scan returned no matches.
+- Current tracked-file credential pattern scan returned no matches.
+- Dependency vulnerabilities resolved in commit cf51c0b; npm audit reported zero vulnerabilities.
+
+Pending: production permissions, environment verification, dashboard refresh after migration 013, admin approval endpoint verification and confirmation of exposed credential rotation. Secret scanning was limited in scope. No claim of complete security or penetration testing is made.
