@@ -1,0 +1,22 @@
+{
+    "additionalProperties":  false,
+    "title":  "Proposed Sponsor Marketing Output",
+    "properties":  {
+                       "copy":  {
+                                    "maxLength":  120,
+                                    "minLength":  1,
+                                    "type":  "string"
+                                },
+                       "status":  {
+                                      "type":  "string",
+                                      "enum":  [
+                                                   "DRAFT"
+                                               ]
+                                  }
+                   },
+    "type":  "object",
+    "required":  [
+                     "copy",
+                     "status"
+                 ]
+}

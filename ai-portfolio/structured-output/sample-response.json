@@ -1,0 +1,19 @@
+{
+    "price":  450000,
+    "bedrooms":  3,
+    "property_id":  1,
+    "amenities":  [
+                      "Parking"
+                  ],
+    "bathrooms":  2,
+    "address":  {
+                    "street":  "123 Test Street",
+                    "state":  "CA",
+                    "city":  "Los Angeles"
+                },
+    "square_feet":  1500,
+    "local_sponsors":  [
+
+                       ],
+    "zip_code":  "90001"
+}

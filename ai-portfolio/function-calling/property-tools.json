@@ -1,0 +1,34 @@
+[
+    {
+        "description":  "Retrieve verified approved property information",
+        "name":  "getPropertyDetails",
+        "parameters":  {
+                           "properties":  {
+                                              "propertyId":  {
+                                                                 "type":  "integer",
+                                                                 "minimum":  1
+                                                             }
+                                          },
+                           "type":  "object",
+                           "required":  [
+                                            "propertyId"
+                                        ]
+                       }
+    },
+    {
+        "description":  "Retrieve an eligible sponsored business by ZIP code",
+        "name":  "getNearbySponsors",
+        "parameters":  {
+                           "properties":  {
+                                              "zipCode":  {
+                                                              "type":  "string",
+                                                              "pattern":  "^[0-9]{5}$"
+                                                          }
+                                          },
+                           "type":  "object",
+                           "required":  [
+                                            "zipCode"
+                                        ]
+                       }
+    }
+]
