@@ -1,8 +1,48 @@
-# Proposed v1.0.0 — draft
-Not yet released. Integrated branch: feature/capstone-final.
+# Neighborhood Listing Platform v1.0.0
 
-Changes: approved property search/details, inquiries, deterministic sponsor selection, approved marketing copy, voice tools and webhook handling, protected aggregate dashboard, click/impression deduplication, navigation and light-theme improvements, security migration 013.
+CIS 3610 — Final Capstone
+Team C — Circuit
+December 14, 2026
 
-Evidence commits: 02aee17 integration; 8342e67 restored documentation; be5782b dashboard/UI; 1ef80d7 permissions/environment template.
+## Implemented Features
 
-Known limitations: fictional homepage sponsor, live telephony unverified, aggregate metrics not unique visitors or completed calls, final UAT/accessibility/security/build/deployment gates pending. Team review and production migration reconciliation required. See operations-runbook.md for rollback guidance. Release URL and date to be filled only after actual release.
+- Responsive property listings and search filters.
+- Supabase database with 14 migration files.
+- Authentication and row-level security.
+- Property inquiries.
+- Neighborhood-based sponsor selection and tracking.
+- AI-assisted marketing content.
+- Voice tools and telephony webhook integration.
+- Protected administrator analytics dashboard.
+- HTTP security headers.
+
+## Verification Results
+
+- 45 local unit tests passed.
+- 3 local Playwright tests passed.
+- ESLint and TypeScript validation passed.
+- Production build succeeded during local testing.
+- Dependency audit reported zero vulnerabilities.
+- GitHub pull request #21 merged with all four checks passing.
+- Production property search and details verified.
+- Production authentication and administrator dashboard verified.
+- Production HTTP security headers verified.
+- Dashboard database permissions corrected in migration 014.
+
+## Deployment
+
+Live website:
+https://neighborhood-listing-platform-delta.vercel.app
+
+Repository:
+https://github.com/Jesusgom28/neighborhood-listing-platform
+
+## Known Limitations
+
+- Homepage sponsor is a fictional demonstration.
+- Live telephony calls remain unverified.
+- Analytics represent aggregate events, not unique visitors.
+- Production sponsor clicks and inquiry submission require further verification.
+- Full manual accessibility testing, empirical UAT and production migration reconciliation remain outstanding.
+
+See docs/operations-runbook.md for recovery guidance.
