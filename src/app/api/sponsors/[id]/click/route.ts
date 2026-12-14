@@ -9,7 +9,6 @@ export async function GET(
 ) {
   const { id } = await context.params;
 
-  // Accept only positive integer sponsor IDs.
   if (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id))) {
     return NextResponse.json(
       { error: "Invalid sponsor ID" },
@@ -19,8 +18,9 @@ export async function GET(
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const secretKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-  if (!supabaseUrl || !supabaseKey) {
+  if (!supabaseUrl || !supabaseKey || !secretKey) {
     return NextResponse.json(
       { error: "Database configuration is missing" },
       { status: 500 }
@@ -30,8 +30,6 @@ export async function GET(
   const supabase = createClient(supabaseUrl, supabaseKey);
   const today = new Date().toISOString().slice(0, 10);
 
-  // Read the destination from the approved database record.
-  // Never accept a destination URL from request parameters.
   const { data: sponsor, error } = await supabase
     .from("sponsors")
     .select("sponsor_id,website_url")
@@ -44,6 +42,7 @@ export async function GET(
 
   if (error) {
     console.error("Sponsor lookup failed:", error.message);
+
     return NextResponse.json(
       { error: "Unable to verify sponsor" },
       { status: 500 }
@@ -66,9 +65,34 @@ export async function GET(
     );
   }
 
-  // Explicit external redirect; no visitor-controlled destination.
+  // Server-only client for private analytics.
+  const adminClient = createClient(supabaseUrl, secretKey, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+    },
+  });
+
+  // Record only the sponsor ID and automatic timestamp.
+  // Duplicate clicks within the same UTC minute are ignored.
+  try {
+    const { error: clickError } = await adminClient
+      .from("sponsor_clicks")
+      .insert({
+        sponsor_id: sponsor.sponsor_id,
+      });
+
+    if (clickError && clickError.code !== "23505") {
+      console.error("Sponsor click recording failed");
+    }
+  } catch {
+    console.error("Sponsor analytics temporarily unavailable");
+  }
+
+  // Analytics failure must not prevent a valid redirect.
   const response = NextResponse.redirect(validation.url, 302);
   response.headers.set("Cache-Control", "no-store");
   response.headers.set("Referrer-Policy", "no-referrer");
+
   return response;
 }
