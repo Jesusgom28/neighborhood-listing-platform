@@ -19,7 +19,9 @@ Understand stakeholder workflows, challenges, content requirements, and success 
 
 **ChatGPT:** Generated discovery questions addressing workflows, audiences, approvals, success measures, and accessibility.
 
-**Gemini:** Review pending. Check whether questions contain assumptions, leading language, or requests for unnecessary personal information.
+**Gemini:** Review completed and recorded in `docs/ai-log.md`. The revised
+questions were checked for assumptions, leading language, and unnecessary
+personal-information requests.
 
 ## Interview Rules
 
