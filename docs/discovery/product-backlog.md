@@ -36,21 +36,36 @@ As a visitor, I want to view approved sponsor information so that I can discover
 
 ## Proposed Week 8 MVP
 
-- Property listing display
-- Property submission form
-- Required field validation
-- Basic property search
-- Responsive interface
-- Basic review status for submitted content
+The proposed MVP focuses on property listings. A property professional can
+submit a listing and correct missing information. A reviewer can approve or
+reject the submission. Visitors can search approved listings and read the
+details on a mobile device.
+
+| Story | Proposed priority | Estimate | Week 8 MVP | Owner | Rationale |
+| --- | --- | --- | --- | --- | --- |
+| US-01 — Property Submission | High | M | Yes | TBD | The submission form starts the listing workflow. |
+| US-02 — Required Field Validation | High | M | Yes | TBD | Validation identifies missing information before a listing enters review. |
+| US-03 — Property Details | High | M | Yes | TBD | Visitors need listing details to evaluate a property. |
+| US-04 — Property Search | Medium | M | Yes | TBD | Basic search helps visitors find relevant listings. Searchable fields still need confirmation. |
+| US-05 — Sponsor Submission | Medium | M | No | TBD | Sponsor intake can follow the initial property listing workflow. |
+| US-06 — Content Approval | High | L | Yes, listings only | TBD | Listing approval and review status support the MVP. Sponsor content review can follow with sponsor intake. |
+| US-07 — Mobile Accessibility | High | M | Yes | TBD | The simulated interview notes identify mobile readability as a need. The MVP includes readable, responsive listing views. Additional accessibility criteria need confirmation. |
+| US-08 — Sponsor Information | Medium | M | No | TBD | Visitors can view approved sponsor content after sponsor submission and review are in place. |
 
 ## Estimation
 
-Small: Limited changes or a simple component.
+- **S (Small)** — Limited changes or a simple component.
+- **M (Medium)** — Multiple components or validation rules.
+- **L (Large)** — Significant integration, external dependencies, or a complex workflow.
 
-Medium: Multiple components or validation rules.
-
-Large: Significant integration, external dependencies, or complex workflows.
+Estimates cover the full story as written. US-06 is estimated as Large because
+it covers both property and sponsor content approval. The proposed MVP includes
+only the property listing portion.
 
 ## Planning Status
 
-Owners and priorities require team confirmation. Scope depends on available time and existing implementation.
+Priorities, estimates, and Week 8 scope are proposals for team review. Owners
+remain TBD until teammates agree to assignments. Before confirming the scope,
+the team should verify that every high-priority story has Given/When/Then
+acceptance criteria. Stakeholder evidence is simulated and candidate
+requirements still need confirmation.
