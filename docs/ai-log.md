@@ -119,3 +119,28 @@ Confirmed that the revised questions remain open-ended and cover workflow, audie
 No stakeholder responses were generated or treated as real interview evidence.
 
 **Status:** Gemini critique completed and reviewed.
+
+---
+
+### ChatGPT — Lab 4 Backlog Planning
+
+**Contributor:** Brian
+
+**Prompt summary:** I shared the existing product backlog and asked ChatGPT
+to help complete Workstream A. The task was to preserve the eight stories,
+propose priorities and S/M/L estimates, and explain which stories belong in
+the Week 8 MVP.
+
+**Useful output:** I used the proposed planning table to document a priority,
+estimate, scope decision, and rationale for each story.
+
+**Scope decisions:** The proposed MVP includes listing-only content approval
+under US-06. Sponsor submission and sponsor display are outside the proposed
+Week 8 scope. Owners remain TBD pending team agreement, and stakeholder
+requirements remain unconfirmed.
+
+**Verification:** I reviewed the GitHub Markdown preview and checked that
+all eight original stories were present, each story had a planning row,
+and all owners were marked TBD. The stakeholder evidence is simulated.
+
+**Backlog commit:** `abdd313`
